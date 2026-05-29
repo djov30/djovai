@@ -9,7 +9,7 @@ set -euo pipefail
 DJOVAI_VERSION="${DJOVAI_VERSION:-latest}"
 DJOVAI_HOME="${DJOVAI_HOME:-$HOME/.djovai}"
 DJOVAI_BIN="$DJOVAI_HOME/bin"
-DJOVAI_REPO="https://github.com/kirkrimac/djovai"
+DJOVAI_REPO="https://github.com/djov30/djovai"
 INSTALL_METHOD="${INSTALL_METHOD:-pip}"
 DRY_RUN="${DRY_RUN:-0}"
 NON_INTERACTIVE="${NON_INTERACTIVE:-0}"
@@ -160,10 +160,10 @@ install_via_uv() {
   info "Creating djovai environment at $DJOVAI_HOME/env ..."
   run uv venv "$DJOVAI_HOME/env" --python 3.11 --quiet
 
-  local pkg="djovai"
-  [[ "$DJOVAI_VERSION" != "latest" ]] && pkg="djovai==$DJOVAI_VERSION"
+  local pkg="git+$DJOVAI_REPO.git"
+  [[ "$DJOVAI_VERSION" != "latest" ]] && pkg="git+$DJOVAI_REPO.git@$DJOVAI_VERSION"
 
-  info "Installing $pkg..."
+  info "Installing djovai from GitHub..."
   run uv pip install --quiet --python "$DJOVAI_HOME/env/bin/python" "$pkg"
 
   # create wrapper script
@@ -181,10 +181,10 @@ install_via_pip() {
   run "$PYTHON" -m venv "$DJOVAI_HOME/env"
 
   local pip="$DJOVAI_HOME/env/bin/pip"
-  local pkg="djovai"
-  [[ "$DJOVAI_VERSION" != "latest" ]] && pkg="djovai==$DJOVAI_VERSION"
+  local pkg="git+$DJOVAI_REPO.git"
+  [[ "$DJOVAI_VERSION" != "latest" ]] && pkg="git+$DJOVAI_REPO.git@$DJOVAI_VERSION"
 
-  info "Installing $pkg..."
+  info "Installing djovai from GitHub..."
   run "$pip" install --quiet "$pkg"
 
   [[ "$DRY_RUN" == "0" ]] && cat > "$DJOVAI_BIN/djovai" <<'WRAPPER'
